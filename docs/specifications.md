@@ -1,479 +1,163 @@
-# RAIATA — Spécifications fonctionnelles
+# Commercialisation de licences numériques sur blockchain
 
-## 1. Contexte
+**Projet de certification RNCP39717 — Bloc 2**  
+Renald GRANDJEAN — RAIATA
 
-La dématérialisation des logiciels et des jeux vidéo soulève la question de la propriété des licences numériques, de leur transférabilité et de leur revente.
+## Partie 1 — Présentation du projet
 
-RAIATA propose d'explorer une approche alternative reposant sur la blockchain, permettant de représenter des licences d'utilisation et des droits associés sous la forme de tokens ERC-1155.
+### 1. Objectif
 
-Le projet constitue une preuve de concept réalisée dans le cadre de la certification RNCP39717, bloc 2.
+L'objectif est de développer une boutique permettant de vendre des licences de logiciels ou de jeux vidéo sous forme de tokens ERC-1155.
 
-Au-delà de cette preuve de concept, RAIATA vise à constituer un socle technique générique et réutilisable, pouvant notamment être déployé pour le compte d'entreprises tierces.
+Contrairement à une licence classique liée à un compte utilisateur, le token peut être conservé dans un portefeuille blockchain, transféré à un autre utilisateur ou détruit par son détenteur.
 
-## 2. Objectifs
+Le projet est une preuve de concept (MVP). Il vise également à constituer une base technique réutilisable pour d'autres produits ou entreprises. RAIATA est le nom de mon entreprise, dont les adresses web seront utilisées pour héberger la démonstration.
 
-- Commercialiser des actifs numériques transférables.
-- Gérer plusieurs modèles d'émission de tokens.
-- Maintenir un prix de référence en dollars américains indépendamment des fluctuations de l'ETH.
-- Utiliser un oracle décentralisé pour calculer le montant des transactions.
-- Garantir la validité technique des données utilisées pour les transactions.
-- Permettre la configuration de protections contre les anomalies de prix.
-- Attribuer des droits spécifiques selon les tokens possédés.
-- Démontrer un mécanisme d'administration fondé sur la possession de tokens.
-- Préparer une évolution vers une gouvernance collective.
-- Construire une architecture modulaire, maintenable et réutilisable.
+### 2. Fonctionnalités
 
-## 3. Catalogue initial
+La boutique propose deux éditions commerciales et un token d'administration :
 
-| Caractéristique       | Standard  | Collector | Founder        |
-| --------------------- | --------- | --------- | -------------- |
-| Identifiant           | 1         | 2         | 0              |
-| Prix de référence     | 20 USD    | 50 USD    | Hors vente     |
-| Émission maximale     | Illimitée | 100       | Illimitée      |
-| Quantité initiale     | 0         | 0         | 3              |
-| Mode d'émission       | À l'achat | À l'achat | Administration |
-| Transférable          | Oui       | Oui       | Oui            |
-| Destructible          | Oui       | Oui       | Oui            |
-| Licence d'utilisation | Oui       | Oui       | À définir      |
-| Accès VIP             | Non       | Oui       | À définir      |
-| Vote communautaire    | 1 voix    | 3 voix    | À définir      |
-| Vote administratif    | Non       | Non       | 1 voix         |
-| Configuration oracle  | Non       | Non       | Oui            |
+|                   | Standard         | Collector                                      | Founder        |
+| ----------------- | ---------------- | ---------------------------------------------- | -------------- |
+| Identifiant       | 1                | 2                                              | 0              |
+| Prix              | 20 USD           | 50 USD                                         | Hors vente     |
+| Émission maximale | Illimitée        | 100                                            | Illimitée      |
+| Utilisation       | Licence standard | Licence et avantages supplémentaires envisagés | Administration |
 
-Les fonctionnalités de vote, de contrôle d'accès applicatif et d'accès VIP constituent des extensions du socle fonctionnel initial.
+Le visiteur peut consulter le catalogue, les prix en USD et en ETH ainsi que la disponibilité des produits. Après connexion de son portefeuille, l'utilisateur peut acheter, consulter, transférer ou détruire ses tokens.
 
-La configuration de l'oracle par les détenteurs de tokens Founder fait partie du MVP.
+Le prix de référence reste fixe en dollars. Le montant en ETH est calculé à partir du cours ETH/USD fourni par Chainlink. Une tolérance de paiement limitée permet de tenir compte des variations du cours entre l'affichage du prix et l'exécution de la transaction.
 
-Les valeurs présentées dans ce catalogue correspondent à la configuration retenue pour la démonstration réalisée dans le cadre de la certification.
+### 3. Administration
 
-## 4. Acteurs
+Les droits d'administration fonctionnelle sont associés à la possession d'un token Founder. Chaque Founder peut individuellement :
 
-### 4.1. Visiteur
+- Modifier les limites de prix acceptées par l'oracle et activer ou désactiver ce contrôle.
+- Suspendre ou reprendre les ventes, globalement ou par produit.
+- Déclencher le retrait des recettes vers une adresse de trésorerie définie au déploiement.
 
-- Consulter le catalogue.
-- Consulter les prix de référence en USD.
-- Consulter leur équivalent en ETH.
-- Consulter les quantités disponibles.
-- Consulter le cours ETH/USD utilisé par la plateforme.
+Ces droits suivent les transferts du token. Ils ne permettent pas de modifier les prix commerciaux, le catalogue ou la destination des fonds. L'administration technique des actifs et des permissions d'émission est distincte.
 
-### 4.2. Utilisateur
+### 4. Architecture
 
-- Connecter son portefeuille blockchain.
-- Acheter un ou plusieurs actifs commercialisés.
-- Consulter les actifs possédés.
-- Transférer ses actifs vers un autre portefeuille.
-- Détruire volontairement ses actifs.
+| Smart contract | Responsabilité                                                    |
+| -------------- | ----------------------------------------------------------------- |
+| `RaiataAssets` | Gestion des tokens ERC-1155, de leur émission et des permissions. |
+| `RaiataOracle` | Validation du cours ETH/USD et conversion des prix en ETH.        |
+| `RaiataShop`   | Catalogue, achats, gestion des ventes et retrait des recettes.    |
 
-### 4.3. Administrateur technique
+La séparation de ces responsabilités facilite les tests et permet de réutiliser les actifs existants avec de nouveaux contrats commerciaux. Le projet utilise Solidity, OpenZeppelin, Chainlink et Hardhat. Le déploiement de démonstration est prévu sur Ethereum Sepolia.
 
-Selon les permissions attribuées, l'administrateur technique peut :
+### 5. Validation et limites
 
-- Créer de nouveaux types d'actifs.
-- Définir les plafonds d'émission lors de leur création.
-- Attribuer ou retirer les permissions d'émission.
-- Émettre les tokens pour lesquels il dispose des permissions nécessaires.
-- Initialiser la configuration commerciale du projet.
+À l'issue du développement des smart contracts, **146 tests automatisés sont validés, avec 100 % de couverture des lignes et des instructions** sur les trois contrats principaux et leurs deux mocks. La documentation NatSpec est également terminée.
 
-La gestion des ventes, leur suspension et le retrait des recettes relèvent des permissions définies dans le contrat de commercialisation.
+Cette couverture ne garantit pas l'absence de vulnérabilités. Une protection contre la réentrance est intégrée ; sa validation dynamique spécifique reste à finaliser. Le déploiement Sepolia et la validation de l'interface restent à réaliser à ce stade.
 
-La possession de droits d'administration technique ne confère pas automatiquement les droits associés aux tokens Founder.
+Le MVP ne comprend ni marketplace secondaire, ni application protégée par les licences, ni gouvernance collective, ni paiement en stablecoins. Les avantages VIP et les droits de vote des éditions commerciales sont des évolutions envisagées, pas des fonctionnalités livrées.
 
-### 4.4. Founder
+La mise en production avec des fonds réels nécessitera une validation de sécurité complémentaire.
 
-Un Founder est un utilisateur possédant au moins un token ERC-1155 d'identifiant 0 au sein du projet concerné.
+---
 
-Dans le cadre du MVP, il peut :
+## Partie 2 — Annexe technique (lecture facultative)
 
-- Accéder à un espace d'administration dédié.
-- Consulter la configuration de l'oracle.
-- Modifier les limites minimale et maximale du cours ETH/USD accepté.
-- Activer ou désactiver le contrôle de ces limites.
+Cette annexe détaille les règles des smart contracts et les choix d'architecture. La première partie suffit pour comprendre le périmètre et les objectifs du projet.
 
-Les droits Founder sont vérifiés directement par les smart contracts, indépendamment des restrictions appliquées par l'interface utilisateur.
+### A. Gestion des actifs — `RaiataAssets`
 
-Ils sont automatiquement acquis lors de la réception d'un token Founder et perdus lorsque l'utilisateur ne possède plus aucun token de ce type.
+- Standard ERC-1155, suivi de l'offre en circulation et contrôle d'accès OpenZeppelin.
+- Chaque type d'actif possède un identifiant unique, des métadonnées et un plafond d'émission fixé à sa création. Un plafond nul signifie une émission illimitée.
+- Les permissions d'émission sont propres à chaque identifiant. La boutique doit recevoir les permissions nécessaires pour les produits commercialisés.
+- Pour les éditions limitées, le plafond concerne le nombre de tokens historiquement émis. La destruction d'un token ne libère donc pas de capacité d'émission.
+- Les transferts et destructions sont indépendants de l'état de la boutique. Les droits fondés sur la possession suivent le token.
+- De nouveaux types d'actifs peuvent être créés par les adresses habilitées, sans modification automatique du catalogue commercial existant.
 
-## 5. Gestion des actifs numériques
+Les droits d'administration technique (création d'actifs, attribution et retrait des permissions d'émission) sont distincts des droits Founder. L'émission des tokens Founder est réservée aux adresses habilitées ; ils ne sont pas commercialisés par la boutique.
 
-### 5.1. Création et émission
+### B. Oracle — `RaiataOracle`
 
-- Chaque type d'actif possède un identifiant unique au sein du contrat.
-- Un actif peut avoir une émission limitée ou illimitée.
-- Un plafond d'émission défini ne peut pas être dépassé.
-- Le plafond d'émission est définitif après la création du type d'actif.
-- Les permissions d'émission sont définies indépendamment pour chaque type d'actif.
-- Les actifs commercialisés sont émis au moment de l'achat.
-- Les tokens Founder sont émis selon la configuration initiale du projet.
-- Leur émission ultérieure est réservée aux adresses habilitées.
-- Les tokens Founder ne sont pas commercialisés.
+Le contrat interroge un flux ETH/USD via une interface locale compatible avec `AggregatorV3Interface` de Chainlink. L'adresse du flux et la durée maximale de validité sont fixées au déploiement. L'utilisation d'une interface locale évite d'importer l'intégralité du package Chainlink.
 
-### 5.2. Éditions commerciales
+**Validations obligatoires :**
 
-L'édition Collector inclut l'intégralité des droits de l'édition Standard et y ajoute des privilèges spécifiques.
+- Prix strictement positif.
+- Timestamp de mise à jour non nul, non futur et suffisamment récent (la limite exacte de fraîcheur est acceptée).
+- Précision comprise entre 0 et 18 décimales.
+- Refus de la conversion si le flux est indisponible ou les données invalides, sans valeur de secours.
 
-De nouvelles éditions peuvent être créées indépendamment des éditions existantes, avec leurs propres tarifs, plafonds d'émission et droits associés.
+**Contrôle économique optionnel :** la fourchette initialement prévue est de 100 à 20 000 USD inclus, avec contrôle activé. Les Founders peuvent modifier les deux limites et l'état d'activation dans une même transaction. Le minimum doit être positif et le maximum strictement supérieur, même si le contrôle est désactivé. Les modifications sont enregistrées par événement. Désactiver cette fourchette ne désactive pas les validations obligatoires.
 
-Un projet utilisant RAIATA n'est pas tenu de proposer une édition Collector.
+Le contrôle tient compte des décimales du flux. Il ne garantit pas que le prix reflète réellement le marché : une valeur incorrecte située à l'intérieur de la fourchette peut être acceptée. Une seconde source de données indépendante pourrait compléter ce mécanisme, au prix d'un coût en gas et de contraintes de disponibilité supplémentaires.
 
-Une évolution pourra permettre de définir une date limite de commercialisation pour certaines éditions.
+**Conversion :** les prix sont exprimés en centimes de dollar et les paiements en wei. Le calcul utilise uniquement des entiers ; le montant requis est arrondi au wei supérieur. Les opérations arithmétiques adaptées aux grandes valeurs évitent les débordements intermédiaires lorsque le résultat reste représentable. Un résultat hors capacité de `uint256` est refusé.
 
-À l'issue de cette période, l'émission pourra être définitivement clôturée, renforçant ainsi la rareté des exemplaires déjà émis.
+### C. Boutique — `RaiataShop`
 
-### 5.3. Transfert des actifs
+**Configuration au déploiement**
 
-Les tokens peuvent être transférés entre portefeuilles conformément au standard ERC-1155.
+Le catalogue doit être non vide. Chaque produit doit référencer un actif existant, posséder un prix positif et un identifiant unique, différent de celui du Founder. Les contrats d'actifs et d'oracle doivent exister et référencer le même contrat d'actifs. La trésorerie ne peut être ni l'adresse nulle ni la boutique elle-même.
 
-Les droits fondés sur la possession d'un token suivent automatiquement son transfert.
+Le catalogue, les prix, les références aux contrats, la trésorerie et la tolérance sont définitifs pour une instance de la boutique. Seule la disponibilité individuelle des produits est modifiable. L'ajout d'un produit ou un changement de prix implique une nouvelle boutique dans l'architecture actuelle.
 
-RAIATA ne fournit pas de marketplace secondaire dans le cadre du MVP.
+**Achats**
 
-### 5.4. Destruction des actifs
+La boutique doit être active, le produit activé et la quantité positive. Le prix total est recalculé pendant la transaction, à partir de données d'oracle valides. La multiplication du prix unitaire par la quantité est contrôlée. Les permissions d'émission et les plafonds sont vérifiés par le contrat d'actifs.
 
-Les détenteurs peuvent volontairement détruire leurs tokens.
+Le paiement et l'émission sont atomiques : un échec annule l'achat. Un événement `Purchase` indique l'acheteur, le produit, la quantité, le prix calculé et le montant payé.
 
-La destruction entraîne la perte des droits associés.
+**Tolérance de paiement**
 
-Pour les éditions limitées, le plafond d'émission s'applique au nombre total de tokens historiquement émis et non uniquement au nombre de tokens actuellement en circulation.
+Elle est fixée au déploiement, entre 0 et 500 points de base (0 à 5 %). L'écart maximal correspond au prix requis multiplié par la tolérance, divisé par 10 000, avec arrondi inférieur au wei. Les écarts positifs et négatifs sont acceptés dans cette limite, bornes incluses. Hors tolérance, l'achat est refusé. Si l'achat réussit, tout le paiement est conservé ; aucun trop-perçu n'est remboursé automatiquement.
 
-La destruction d'un token ne permet donc pas de renouveler la capacité d'émission d'une édition limitée.
+**Suspension des ventes et retraits**
 
-Cette fonctionnalité pourra être exploitée ultérieurement dans le cadre de mécanismes d'échange, de renouvellement ou de migration de licences entre différents produits.
+`Pausable` d'OpenZeppelin permet la suspension globale des achats, sans modifier l'état individuel des produits. Les estimations de prix (sous réserve de validité de l'oracle), la consultation du catalogue, les changements de disponibilité et les retraits restent possibles pendant une pause.
 
-## 6. Commercialisation
+Un Founder peut retirer l'intégralité du solde ETH vers la treasury immuable. Il ne choisit ni un montant partiel ni une autre destination. Un solde nul ou un transfert échoué entraîne l'annulation du retrait. Le retrait est indépendant de l'oracle et un événement enregistre son initiateur, sa destination et son montant.
 
-### 6.1. Prix et paiements
+`ReentrancyGuard` d'OpenZeppelin est appliqué aux achats et aux retraits. Les configurations de produits, changements de disponibilité et pauses/reprises sont également tracés par événements.
 
-- Les prix de référence sont exprimés en dollars américains (USD).
-- Les prix commerciaux sont représentés en centimes de dollar dans les smart contracts.
-- Les paiements sont effectués en ETH.
-- Le réseau utilisé pour le MVP est Ethereum Sepolia.
-- Le montant du paiement est calculé à partir du cours ETH/USD fourni par un oracle.
-- Les prix commerciaux sont définis lors de la configuration de la boutique.
-- Le MVP ne prévoit pas de modification des prix commerciaux par les Founders.
+### D. Droits Founder et configuration de démonstration
 
-L'utilisation du dollar comme unité de référence n'implique pas l'utilisation d'un stablecoin.
+Toute adresse possédant au moins un token d'identifiant 0 bénéficie des mêmes permissions fonctionnelles, vérifiées directement par les contrats. Le déployeur ou un administrateur technique ne les obtient pas automatiquement. La perte ou la destruction du dernier token d'une adresse lui retire ses droits. En l'absence de tout Founder, les opérations réservées, y compris les retraits, restent indisponibles jusqu'à une nouvelle attribution autorisée.
 
-### 6.2. Transactions
+L'administration individuelle constitue un compromis de confiance assumé : un seul Founder peut suspendre les ventes, modifier les limites économiques ou désactiver leur contrôle. Il ne peut pas rediriger les recettes.
 
-- Le montant nécessaire à l'achat est calculé à partir d'une donnée d'oracle valide.
-- Une donnée invalide entraîne le refus de l'achat.
-- Une quantité d'achat doit être strictement positive.
-- Un achat ne peut pas entraîner le dépassement du plafond d'émission d'un actif.
-- L'achat et l'émission des tokens associés constituent une opération atomique.
-- Les opérations administratives sont soumises à des contrôles de permissions.
+| Paramètre                                                   | Configuration prévue                              |
+| ----------------------------------------------------------- | ------------------------------------------------- |
+| Réseau                                                      | Ethereum Sepolia                                  |
+| Standard / Collector                                        | 20 USD / 50 USD                                   |
+| Quantités commerciales initiales                            | 0 / 0                                             |
+| Plafond Collector                                           | 100 exemplaires historiques                       |
+| Founders initiaux                                           | 3 envisagés, à confirmer au déploiement           |
+| Fourchette ETH/USD                                          | 100–20 000 USD, activée                           |
+| Tolérance de paiement                                       | À confirmer au déploiement (maximum 5 %)          |
+| Flux, fraîcheur maximale, treasury et destinataires Founder | À renseigner dans la configuration de déploiement |
 
-## 7. Oracle et sécurité des prix
+La solution est conçue pour être déployée pour un tiers sans imposer au prestataire de conserver des droits administratifs. Chaque projet dispose de sa propre configuration.
 
-### 7.1. Source de données
+### E. Validation et préparation du déploiement
 
-RAIATA utilise un flux de prix ETH/USD compatible avec l'interface AggregatorV3 de Chainlink.
+| Domaine  | Points vérifiés par les tests locaux                                                                                    |
+| -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Actifs   | Permissions, plafonds, transferts, destructions et droits Founder.                                                      |
+| Oracle   | Prix et timestamps invalides, indisponibilité, bornes, décimales, arrondis et valeurs extrêmes.                         |
+| Boutique | Configuration, achats, tolérance, suspension, disponibilité, atomicité et retraits.                                     |
+| Mocks    | `MockPriceFeed` pour les données et indisponibilités simulées ; `MockTreasury` pour les transferts acceptés ou refusés. |
 
-L'adresse du flux est configurable lors du déploiement du contrat RaiataOracle.
+Bilan de la phase smart contracts : 146 tests réussis, couverture des lignes et instructions de 100 % et NatSpec terminés. Les mocks sont réservés aux tests et démonstrations locales. Les tests dynamiques spécifiques à la réentrance ne font pas partie des 146 tests réussis.
 
-Elle ne peut pas être modifiée après son déploiement.
+Le déploiement Sepolia avec un véritable flux Chainlink et les tests de bout en bout avec le front-end restent prévus. L'interface devra notamment présenter les prix, stocks, états des ventes, tokens possédés et, pour les Founders, la configuration de l'oracle, les commandes d'administration, le solde de la boutique et la trésorerie.
 
-L'oracle permet de dissocier le prix commercial d'un actif, exprimé en USD, du montant effectivement payé en ETH.
+Avant une mise en production : revue de sécurité des contrats et de leurs interactions, validation complémentaire de la réentrance, vérification des permissions, de la configuration, des dépendances externes et de la capacité de la treasury à recevoir les fonds. Les tests et la couverture ne remplacent pas un audit.
 
-### 7.2. Validation obligatoire des données
+### F. Évolutions hors MVP
 
-Avant toute conversion, le contrat vérifie :
+- Contrôle d'accès à un logiciel ou à des avantages VIP par signature du portefeuille et vérification des tokens possédés.
+- Gouvernance communautaire : une voix par token Standard, trois par Collector.
+- Gouvernance administrative distincte : une voix par Founder, majorité absolue des droits actifs (deux sur trois dans la configuration initialement envisagée). Prévoir le traitement des transferts pendant les votes, la délégation, la perte de portefeuilles et d'éventuelles permissions individuelles d'urgence.
+- Évolution de la logique commerciale : modification des prix par décision collective, clôture définitive des émissions, échange ou migration de licences, nouvelles méthodes de paiement dont les stablecoins.
+- Marketplace secondaire, validation croisée des oracles et contrôle dynamique de la volatilité.
 
-- Que le cours retourné est strictement positif.
-- Que le timestamp de mise à jour est valide.
-- Que le timestamp n'est pas situé dans le futur.
-- Que la donnée n'a pas dépassé sa durée maximale de validité.
-- Que la précision décimale du flux est supportée.
-
-La durée maximale de validité est configurable lors du déploiement.
-
-Elle doit être adaptée aux caractéristiques du flux utilisé.
-
-Les précisions comprises entre 0 et 18 décimales sont supportées.
-
-En cas d'indisponibilité du flux ou d'échec de validation, aucune valeur de secours n'est utilisée et la conversion est refusée.
-
-Ces contrôles sont obligatoires et ne peuvent pas être désactivés.
-
-### 7.3. Contrôle de cohérence économique
-
-En complément des validations obligatoires, RAIATA propose un contrôle optionnel du cours à partir d'une fourchette de prix.
-
-Configuration initiale retenue pour la démonstration :
-
-| Paramètre             | Valeur     |
-| --------------------- | ---------- |
-| Cours minimum accepté | 100 USD    |
-| Cours maximum accepté | 20 000 USD |
-| Contrôle des limites  | Activé     |
-
-Les limites sont exprimées en dollars entiers.
-
-Lorsque le contrôle est activé, toute valeur située en dehors de cette fourchette entraîne le refus de la conversion.
-
-Les valeurs exactement égales aux limites sont acceptées.
-
-Le contrôle tient compte de la précision décimale du flux afin de ne pas accepter un dépassement fractionnaire des limites.
-
-Cette protection vise à détecter certaines anomalies économiques manifestes et à protéger les utilisateurs comme le vendeur.
-
-Elle ne constitue pas un mécanisme de détection de toutes les variations anormales du marché.
-
-### 7.4. Administration des limites
-
-Les limites minimale et maximale ainsi que l'activation du contrôle sont configurables lors du déploiement.
-
-Elles peuvent ensuite être modifiées par tout détenteur d'au moins un token Founder.
-
-Les règles suivantes s'appliquent :
-
-- Le minimum doit être strictement positif.
-- Le maximum doit être strictement supérieur au minimum.
-- Une configuration valide est exigée même lorsque le contrôle est désactivé.
-- Les limites et leur état d'activation sont modifiés dans une même transaction.
-- Chaque configuration initiale ou modification est enregistrée par un événement blockchain.
-- La désactivation du contrôle des limites ne désactive aucune autre validation.
-
-Cette configuration évolutive évite qu'une variation durable du cours de l'ETH rende définitivement inutilisable une fourchette définie lors du déploiement.
-
-Les Founders peuvent modifier les conditions d'acceptation du cours, mais ne peuvent pas modifier directement la valeur retournée par le flux Chainlink.
-
-### 7.5. Précision des conversions
-
-Les conversions monétaires sont réalisées exclusivement à partir de valeurs entières.
-
-La conversion tient compte :
-
-- Du prix commercial exprimé en centimes de dollar.
-- Du cours brut retourné par l'oracle.
-- De la précision décimale du flux.
-- De la précision de l'ETH, exprimée en wei.
-
-Le résultat est arrondi au wei supérieur afin de ne jamais produire un montant inférieur à la valeur exacte calculée.
-
-Les calculs utilisent des opérations arithmétiques adaptées aux grandes valeurs, permettant notamment d'éviter les débordements intermédiaires lorsque le résultat final reste représentable.
-
-Un résultat dépassant la capacité numérique supportée par Solidity entraîne le refus de la conversion.
-
-### 7.6. Limites de la protection
-
-Un cours incorrect mais compris dans la fourchette configurée peut être accepté.
-
-Le contrôle ne permet pas non plus de détecter systématiquement une variation brutale entre deux valeurs situées à l'intérieur de cette fourchette.
-
-La fiabilité des conversions reste dépendante de la qualité et de la disponibilité du flux externe.
-
-Une future évolution pourra introduire une seconde source de données indépendante afin de vérifier la cohérence des cours avant d'autoriser une transaction.
-
-Le recours à plusieurs oracles devra prendre en compte :
-
-- Le coût supplémentaire en gas.
-- Les différences de fréquence d'actualisation.
-- Les divergences légitimes entre les sources.
-- Le risque de réduction de la disponibilité du service.
-
-## 8. Administration et gouvernance Founder
-
-### 8.1. Configuration initiale
-
-Le nombre initial de tokens Founder et leurs destinataires sont configurables lors de l'initialisation de la plateforme.
-
-Pour la démonstration réalisée dans le cadre de la certification, trois exemplaires seront émis.
-
-Ces tokens ne sont pas commercialisés et ne disposent pas d'un plafond définitif d'émission.
-
-Les droits associés aux tokens Founder sont propres à chaque projet.
-
-Un même utilisateur peut cumuler plusieurs rôles au sein d'un projet et disposer de droits différents au sein d'autres projets.
-
-### 8.2. Administration individuelle
-
-Dans le cadre du MVP, chaque Founder peut intervenir individuellement sur la configuration des limites de l'oracle.
-
-Ce choix répond à plusieurs objectifs :
-
-- Permettre une intervention rapide en cas de situation imprévue.
-- Éviter qu'une anomalie ponctuelle ne nécessite systématiquement un processus de décision collective.
-- Permettre l'utilisation de RAIATA par une entreprise disposant d'un unique responsable.
-- Démontrer concrètement l'utilisation d'un token comme support de droits administratifs.
-- Limiter la complexité du MVP.
-
-Ce fonctionnement constitue un compromis de confiance assumé.
-
-Un Founder peut notamment modifier les limites de manière à bloquer les ventes ou désactiver leur contrôle.
-
-Les modifications restent publiques et traçables sur la blockchain.
-
-La perte de tous les tokens Founder empêche toute nouvelle modification de la configuration, tant qu'aucun nouveau droit Founder n'est attribué par une adresse habilitée.
-
-### 8.3. Espace Founder
-
-Une interface dédiée permet aux détenteurs de tokens Founder d'accéder aux fonctionnalités d'administration disponibles.
-
-Elle présente notamment :
-
-- Le cours ETH/USD utilisé par la plateforme.
-- La configuration actuelle des limites de prix.
-- Les champs de modification des limites.
-- L'état d'activation du contrôle.
-- Une fonctionnalité de validation des modifications par transaction blockchain.
-
-L'interface pourra également présenter des fonctionnalités futures sous la forme d'éléments visuels désactivés :
-
-- Proposition de modification des prix commerciaux.
-- Proposition de modification des règles de sécurité.
-- Consultation des propositions de gouvernance.
-- Participation aux votes administratifs.
-
-Ces éléments seront explicitement identifiés comme des fonctionnalités non disponibles dans le MVP.
-
-### 8.4. Gouvernance administrative collective
-
-Une évolution pourra permettre de soumettre certaines décisions administratives à l'approbation collective des Founders.
-
-Les opérations concernées pourront notamment comprendre :
-
-- La modification des prix commerciaux.
-- La modification des limites de prix de l'oracle.
-- L'activation ou la désactivation de certaines protections.
-- L'attribution ou la révocation de droits administratifs.
-- La modification des règles de gouvernance.
-
-La validation des décisions reposera sur la majorité absolue des droits de vote actifs.
-
-Dans la configuration initiale de démonstration, une décision nécessiterait donc au minimum deux voix sur trois.
-
-Le seuil de validation devra s'adapter à l'évolution du nombre de droits de vote actifs.
-
-La gouvernance pourra également conserver certaines permissions individuelles d'urgence, distinctes des opérations nécessitant une décision collective.
-
-Des mécanismes complémentaires devront empêcher l'utilisation multiple d'un même droit de vote, notamment lors du transfert d'un token pendant une consultation.
-
-### 8.5. Évolution des droits administratifs
-
-Une future extension de gouvernance administrative pourra prendre en charge :
-
-- La modification du nombre de droits de vote actifs.
-- Le remplacement ou la révocation de droits en cas de perte d'un portefeuille.
-- Le transfert des droits lors d'un changement de propriétaire de l'entreprise.
-- L'intégration de nouveaux associés.
-- La délégation de certaines permissions individuelles.
-- La définition des opérations nécessitant une approbation collective.
-
-Les mécanismes de gouvernance seront indépendants du contrat ERC-1155 afin de préserver sa généricité.
-
-L'introduction de nouvelles règles de gouvernance pourra nécessiter le déploiement ou le remplacement de contrats fonctionnels, sans imposer le remplacement des actifs ERC-1155 existants.
-
-Ces fonctionnalités avancées ne conditionnent pas la livraison du MVP.
-
-## 9. Architecture et réutilisabilité
-
-### 9.1. Séparation des responsabilités
-
-L'architecture repose sur trois contrats principaux :
-
-| Contrat      | Responsabilité principale          |
-| ------------ | ---------------------------------- |
-| RaiataAssets | Gestion des actifs ERC-1155        |
-| RaiataOracle | Validation et conversion monétaire |
-| RaiataShop   | Commercialisation des actifs       |
-
-Cette séparation permet d'isoler les responsabilités, de faciliter les tests et de limiter les dépendances entre les différentes fonctionnalités.
-
-Le contrat ERC-1155 ne dépend pas de la logique commerciale, de l'oracle ou d'un système de gouvernance particulier.
-
-### 9.2. Déploiement pour une entreprise tierce
-
-Les rôles de développeur, de déployeur, d'administrateur technique et de Founder sont indépendants.
-
-La solution doit permettre son déploiement pour le compte d'une entreprise tierce, avec attribution des permissions et des droits administratifs au client.
-
-Le prestataire technique ne doit pas être contraint de conserver des droits sur la plateforme après sa livraison.
-
-Chaque projet peut disposer de sa propre configuration :
-
-- Catalogue commercial.
-- Prix des actifs.
-- Plafonds d'émission.
-- Destinataires des tokens Founder.
-- Paramètres de validation de l'oracle.
-- Permissions techniques.
-
-La solution doit rester adaptée aussi bien à un projet administré par une seule personne qu'à un projet impliquant plusieurs associés.
-
-### 9.3. Maîtrise des dépendances
-
-RAIATA privilégie l'utilisation de standards reconnus et de bibliothèques éprouvées, notamment OpenZeppelin.
-
-L'intégration de Chainlink repose sur une interface Solidity compatible avec AggregatorV3.
-
-L'installation du package complet Chainlink n'est pas nécessaire pour interroger un flux de prix existant.
-
-Ce choix permet de limiter les dépendances transitives, de simplifier la maintenance et de réduire l'exposition aux vulnérabilités des packages inutilisés.
-
-## 10. Stratégie de validation
-
-Les smart contracts font l'objet de tests automatisés couvrant leurs comportements nominaux et leurs situations d'échec.
-
-Une attention particulière est portée :
-
-- Aux permissions d'administration et d'émission.
-- Aux plafonds d'émission.
-- Aux transferts et destructions de tokens.
-- À la transmission et à la perte des droits Founder.
-- Aux données d'oracle invalides ou obsolètes.
-- Aux limites économiques et à leur configuration.
-- Aux valeurs numériques extrêmes.
-- Aux différentes précisions décimales.
-- Aux arrondis et aux débordements arithmétiques.
-- À l'indisponibilité des services externes.
-
-Un contrat MockPriceFeed permet de simuler le fonctionnement d'un flux ETH/USD et de produire volontairement des données incorrectes.
-
-Ce contrat est exclusivement destiné aux tests et aux démonstrations locales.
-
-Les tests locaux sont complétés par une validation sur Ethereum Sepolia utilisant un véritable flux Chainlink.
-
-La couverture de code constitue un indicateur de qualité des tests, mais ne constitue pas à elle seule une garantie d'absence de vulnérabilités.
-
-## 11. Autres évolutions envisagées
-
-### 11.1. Contrôle d'accès
-
-Authentification par signature du portefeuille et vérification de la possession d'un token donnant accès à une ressource protégée.
-
-Cette fonctionnalité permettra notamment de contrôler l'accès à un logiciel, à un jeu vidéo ou à un espace réservé aux détenteurs d'une édition Collector.
-
-### 11.2. Gouvernance communautaire
-
-Consultation des utilisateurs concernant les futures fonctionnalités du projet.
-
-Les droits de vote envisagés sont :
-
-- Standard : une voix par token.
-- Collector : trois voix par token.
-
-Cette gouvernance communautaire est distincte de la gouvernance administrative réservée aux Founders.
-
-### 11.3. Évolution commerciale
-
-- Modification des prix par décision collective.
-- Clôture définitive de l'émission de certaines éditions.
-- Échange et migration de licences.
-- Intégration de nouvelles méthodes de paiement.
-- Prise en charge éventuelle de stablecoins.
-
-## 12. Périmètre exclu du MVP
-
-- Marketplace secondaire dédiée.
-- Paiement en stablecoins.
-- Déploiement sur le réseau principal Ethereum.
-- Gestion de comptes utilisateurs traditionnels.
-- Application logicielle complète protégée par les licences.
-- Contrôle d'accès VIP applicatif.
-- Gouvernance communautaire fonctionnelle.
-- Gouvernance administrative collective fonctionnelle.
-- Modification des prix commerciaux par les Founders.
-- Validation croisée de plusieurs oracles.
-- Détection dynamique de la volatilité du marché.
-
-Ces fonctionnalités constituent des perspectives d'évolution et ne sont pas nécessaires à la validation du socle fonctionnel initial.
+Ces extensions nécessiteront de nouveaux composants ou le remplacement de contrats fonctionnels, sans nécessairement remplacer le contrat ERC-1155. Elles ne conditionnent pas la validation du MVP.

@@ -4,7 +4,7 @@ import {AggregatorV3Interface} from "./interfaces/AggregatorV3Interface.sol";
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 import {IERC1155} from "@openzeppelin/contracts/token/ERC1155/IERC1155.sol";
 /// @title RaiataOracle
-/// @author Rénald GRANDJEAN
+/// @author Renald GRANDJEAN
 /// @notice Provides validated ETH/USD prices and converts USD amounts into wei.
 /// @dev Uses a Chainlink-compatible price feed with mandatory data validation and optional configurable price bounds.
 /// @dev Price bounds can be managed independently by any holder of a Founder token.

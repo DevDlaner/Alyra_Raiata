@@ -2,7 +2,7 @@
 pragma solidity 0.8.39;
 import {AggregatorV3Interface} from "../interfaces/AggregatorV3Interface.sol";
 /// @title MockPriceFeed
-/// @author Rénald GRANDJEAN
+/// @author Renald GRANDJEAN
 /// @notice Simulates a Chainlink-compatible ETH/USD price feed for testing purposes.
 /// @dev Allows arbitrary prices, timestamps and simulated feed failures.
 /// @dev Intentionally omits access control and price validation to support negative test scenarios.

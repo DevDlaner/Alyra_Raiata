@@ -640,4 +640,20 @@ describe("RaiataOracle", function () {
       expect(await oracle.usdToWei(2000n)).to.equal(ethers.parseEther("0.008"));
     });
   });
+  describe("Mock price feed", function () {
+    it("Should return current simulated data for a historical round request", async function () {
+      const { feed } = await networkHelpers.loadFixture(deployOracleFixture);
+      const timestamp = BigInt(await networkHelpers.time.latest());
+      const newPrice = 300000000000n;
+      await feed.setPrice(newPrice, timestamp);
+      const result = await feed.getRoundData(1n);
+      expect(Array.from(result)).to.deep.equal([
+        1n,
+        newPrice,
+        timestamp,
+        timestamp,
+        2n,
+      ]);
+    });
+  });
 });
