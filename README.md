@@ -185,6 +185,16 @@ Objectif : finalisation du projet de certification.
 
 Le déploiement Sepolia réalisé le 10 décembre constitue le déploiement actuel de référence. Un nouveau déploiement ne sera nécessaire qu'en cas de modification des smart contracts ou de leur configuration initiale le nécessitant.
 
+### TODO supplémentaire pour dimanche
+
+- [ ] Bandeau Chainlink avec actualisation toutes les 30 secondes.
+- [ ] Compte à rebours avant la prochaine lecture.
+- [ ] Formatage des prix USD et ETH.
+- [ ] Présentation de la Founder dans le Shop.
+- [ ] Nombre de licences existantes par catégorie.
+- [ ] Barre de répartition des Collector.
+- [ ] Actualisation des statistiques après chaque transaction.
+
 ### Bonus — Avant la soutenance
 
 - [ ] Application Unity de démonstration
