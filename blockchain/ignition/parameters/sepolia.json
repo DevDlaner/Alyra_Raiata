@@ -1,0 +1,24 @@
+{
+    "RaiataAssetsModule": {
+        "founderAddress": "0x9ba3546469f86A05636ef6b5C6BE4cEe34244cd7",
+        "founderURI": "ipfs://bafybeianu7ubn6fjw5fumwpvln2sahp5ltgn3a64p4yxlddik6yxhwwdkm/founder.json",
+        "standardURI": "ipfs://bafybeianu7ubn6fjw5fumwpvln2sahp5ltgn3a64p4yxlddik6yxhwwdkm/standard.json",
+        "collectorURI": "ipfs://bafybeianu7ubn6fjw5fumwpvln2sahp5ltgn3a64p4yxlddik6yxhwwdkm/collector.json",
+        "collectorMaxSupply": 100
+    },
+    "RaiataOracleModule": {
+        "priceFeedAddress": "0x694AA1769357215DE4FAC081bf1f309aDC325306",
+        "maxPriceAge": 7200,
+        "minEthPrice": 100,
+        "maxEthPrice": 20000,
+        "priceBoundsEnabled": true
+    },
+    "RaiataShopModule": {
+        "treasuryAddress": "0x82ABa308c1494B4940b18307026e83c6C21B970a",
+        "paymentToleranceBps": 100,
+        "standardPrice": 2000,
+        "collectorPrice": 5000,
+        "standardEnabled": true,
+        "collectorEnabled": true
+    }
+}

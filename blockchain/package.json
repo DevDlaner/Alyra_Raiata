@@ -28,5 +28,14 @@
       "glob": "14.0.6",
       "minimatch": "11.0.10"
     }
+  },
+  "scripts": {
+    "node": "hardhat node",
+    "build": "hardhat build",
+    "test": "hardhat test",
+    "coverage": "hardhat test --coverage",
+    "deploy:local": "hardhat ignition deploy ignition/modules/Raiata.ts --network localhost --parameters ignition/parameters/localhost.json",
+    "deploy:sepolia": "hardhat ignition deploy ignition/modules/RaiataSepolia.ts --network sepolia --parameters ignition/parameters/sepolia.json",
+    "check:sepolia": "hardhat run scripts/checkSepolia.ts --network sepolia"
   }
 }

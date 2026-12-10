@@ -3,7 +3,7 @@
 Projet réalisé dans le cadre de la formation Alyra.
 Certification RNCP39717 — Bloc 2.
 
-**Auteur :** Renald GRANDJEAN
+**Auteur :** Rénald GRANDJEAN
 
 ## Présentation
 
@@ -97,6 +97,13 @@ Objectif : finalisation du projet de certification.
 - [ ] Vérification de la procédure de déploiement
 - [ ] Finalisation du README et de la documentation
 - [ ] Préparation des éléments attendus pour la certification
+
+### Bonus — Avant la soutenance
+
+- [ ] Application Unity de démonstration
+- [ ] Authentification par portefeuille blockchain
+- [ ] Vérification des droits associés aux licences ERC-1155
+- [ ] Démonstration du gain et de la perte des droits d'utilisation
 
 ### Hors certification — Avant une mise en production
 
