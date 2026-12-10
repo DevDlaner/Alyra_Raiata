@@ -1,0 +1,6 @@
+import Image from "next/image";
+import Link from "next/link";
+import styles from "./page.module.css";
+export default function Home() {
+    return <><section className={styles.hero}><div className="stack"><span className="eyebrow">Blockchain-powered digital distribution</span><h1>Own your license.<br/>Own your rights.</h1><p className="muted">A proof of concept for transferable digital software licenses using ERC-1155, with USD reference prices and ETH payments.</p><div className="actions"><Link className="button" href="/shop">Explore the shop</Link><Link className="button secondary" href="/download">Download</Link></div></div><div className={styles.art}><Image src="/images/nfts/standard.jpg" alt="Standard license" width={800} height={1000}/><Image src="/images/nfts/collector.jpg" alt="Collector license" width={800} height={1000}/></div></section><section className={styles.features}><article className="panel stack"><h2>Transferable licenses</h2><p className="muted">Buy, hold and transfer your digital assets.</p></article><article className="panel stack"><h2>Different editions</h2><p className="muted">Standard and limited Collector licenses.</p></article><article className="panel stack"><h2>Token-based administration</h2><p className="muted">Founder rights follow token ownership.</p></article></section></>;
+}

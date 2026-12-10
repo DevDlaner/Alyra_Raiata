@@ -1,0 +1,9 @@
+.header { background: #05070c; border-bottom: 1px solid var(--border); }
+.inner { width: min(1440px, 100% - 40px); margin: auto; min-height: 88px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 0; }
+.logo { width: 150px; height: auto; display: block; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.nav a { color: var(--muted); font-weight: 600; padding: 10px 0; border-bottom: 2px solid transparent; }
+.nav a:hover, .nav .active { color: var(--text); border-color: var(--primary); }
+.wallet { display: flex; gap: 10px; align-items: center; }
+.wallet select { width: auto; }
+.warning { padding: 8px 20px; text-align: center; color: var(--collector); font-size: .9rem; overflow-wrap: anywhere; }

@@ -1,0 +1,3 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 22px; }
+.product { display: grid; grid-template-columns: minmax(100px, 155px) minmax(0, 1fr); align-items: start; gap: 20px; }
+.price { font-size: 1.4rem; font-weight: 700; }
