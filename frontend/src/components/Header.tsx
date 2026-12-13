@@ -33,16 +33,27 @@ export default function Header() {
           />
         </Link>
         <nav className={styles.nav} aria-label="Main navigation">
-          {nav.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
-              className={pathname === link.href ? styles.active : undefined}
-            >
-              {link.name}
-            </Link>
-          ))}
+          {nav.map((link) =>
+            link.href === "/voting" ? (
+              <span
+                key={link.href}
+                className={styles.disabled}
+                aria-disabled="true"
+                title="Coming soon"
+              >
+                {link.name}
+              </span>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
+                className={pathname === link.href ? styles.active : undefined}
+              >
+                {link.name}
+              </Link>
+            ),
+          )}
         </nav>
         <div className={styles.wallet}>
           <select

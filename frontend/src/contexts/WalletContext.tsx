@@ -55,7 +55,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const correctChain = walletChain === NETWORKS[network].chainId;
   const balanceKey = `${network}:${account}:${revision}`;
   const balancesKnown = Boolean(account && snapshot?.key === balanceKey);
-  const balances = balancesKnown && snapshot ? snapshot.values : [0n, 0n, 0n];
+  const balances = useMemo(
+    () => (balancesKnown && snapshot ? snapshot.values : [0n, 0n, 0n]),
+    [balancesKnown, snapshot],
+  );
   useEffect(() => {
     const eth = injected();
     if (!eth) return;

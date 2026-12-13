@@ -2,6 +2,8 @@ import { Contract, JsonRpcProvider, type ContractRunner } from "ethers";
 import { NETWORKS, type NetworkKey } from "@/config/networks";
 const ASSETS_ABI = [
     "function balanceOf(address account, uint256 id) view returns (uint256)",
+    "function getAsset(uint256 tokenId) view returns (tuple(bool exists, uint256 maxSupply, uint256 totalMinted, string uri))",
+    "function totalSupply(uint256 id) view returns (uint256)",
     "function uri(uint256 id) view returns (string)",
     "function safeTransferFrom(address from, address to, uint256 id, uint256 amount, bytes data)",
     "function burn(uint256 id, uint256 amount)"
@@ -19,9 +21,11 @@ const SHOP_ABI = [
     "error NotFounder()", "error ProductDisabled(uint256 tokenId)", "error InvalidQuantity()", "error PaymentOutsideTolerance(uint256 requiredAmount, uint256 receivedAmount)", "error EmptyBalance()", "error WithdrawalFailed()", "error EnforcedPause()"
 ];
 const ORACLE_ABI = [
+    "function priceFeed() view returns (address)",
     "function getEthPrice() view returns (uint256 price, uint8 decimals, uint256 updatedAt)",
     "function minEthPrice() view returns (uint256)", "function maxEthPrice() view returns (uint256)", "function priceBoundsEnabled() view returns (bool)", "function maxPriceAge() view returns (uint256)",
     "function setPriceBounds(uint256 minPrice, uint256 maxPrice, bool enabled)",
+    "error InvalidTimestamp(uint256 updatedAt)", "error UnsupportedDecimals(uint8 decimals)",
     "error NotFounder()", "error StalePrice(uint256 updatedAt, uint256 currentTimestamp)", "error InvalidPrice(int256 price)", "error PriceOutOfRange(uint256 price, uint8 decimals)"
 ];
 export function readProvider(key: NetworkKey) {
